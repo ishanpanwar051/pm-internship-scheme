@@ -4,15 +4,12 @@ const getBaseUrl = () => {
   const envUrl = (import.meta as any).env?.VITE_API_URL;
   if (envUrl) return envUrl;
 
-  // When running on GitHub Pages or external tunnels, connect to the live Cloudflare tunnel API
-  if (
-    typeof window !== 'undefined' &&
-    (window.location.hostname.includes('github.io') || window.location.hostname.includes('trycloudflare.com'))
-  ) {
-    return 'https://vanilla-metal-adapters-task.trycloudflare.com/api/v1';
+  // When running on GitHub Pages static host, connect to the live backend tunnel API
+  if (typeof window !== 'undefined' && window.location.hostname.includes('github.io')) {
+    return 'https://starting-americas-porcelain-molecular.trycloudflare.com/api/v1';
   }
 
-  // Local development / proxy
+  // Same-origin API path for unified server hosting, live tunnel, or Vite dev proxy
   return '/api/v1';
 };
 

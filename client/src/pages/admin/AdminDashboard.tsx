@@ -154,12 +154,12 @@ export const AdminDashboard: React.FC = () => {
           <div className="flex items-center space-x-4">
             <div className="relative shrink-0">
               <img
-                src="/pm_modi.jpg"
+                src="./pm_modi.jpg"
                 alt="Hon'ble Prime Minister Narendra Modi"
                 className="w-14 h-14 rounded-full object-cover object-top border-2 border-amber-400 shadow-sm"
               />
               <img
-                src="/indian_flag.jpg"
+                src="./indian_flag.jpg"
                 alt="Indian Flag"
                 className="w-5 h-3.5 rounded-xs object-cover absolute -bottom-1 -right-1 shadow-xs border border-white"
               />
@@ -186,7 +186,7 @@ export const AdminDashboard: React.FC = () => {
           <div className="flex items-center space-x-3 shrink-0 self-end sm:self-center">
             <div className="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
               <img
-                src="/indian_flag.jpg"
+                src="./indian_flag.jpg"
                 alt="Tiranga"
                 className="w-4 h-3 rounded-xs object-cover"
               />

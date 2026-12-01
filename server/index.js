@@ -30,6 +30,7 @@ const CompanyProfile = require('./models/CompanyProfile');
 const Allocation = require('./models/Allocation');
 
 const app = express();
+app.set('trust proxy', 1);
 
 // 1. Establish Database Connection
 connectDB();
@@ -38,6 +39,7 @@ connectDB();
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
+    contentSecurityPolicy: false,
   })
 );
 
@@ -155,13 +157,29 @@ app.get('/api/v1/health', (req, res) => {
   });
 });
 
-// 404 Catch-all Handler
-app.use((req, res) => {
+// 404 Catch-all Handler for API & protected upload routes
+app.use(['/api', '/uploads'], (req, res) => {
   res.status(404).json({
     success: false,
     message: `Resource endpoint not found: ${req.method} ${req.originalUrl}`,
   });
 });
+
+// Serve unified React production build when available (single-link full-stack hosting)
+const clientDistPath = path.join(__dirname, '..', 'client', 'dist');
+if (fs.existsSync(clientDistPath)) {
+  app.use(express.static(clientDistPath));
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(clientDistPath, 'index.html'));
+  });
+} else {
+  app.use((req, res) => {
+    res.status(404).json({
+      success: false,
+      message: `Resource endpoint not found: ${req.method} ${req.originalUrl}`,
+    });
+  });
+}
 
 // Global Error Handler (never leaks internal stack traces)
 app.use((err, req, res, next) => {

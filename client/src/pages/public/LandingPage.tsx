@@ -600,13 +600,13 @@ export const LandingPage: React.FC = () => {
               <div className="relative">
                 <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden gold-frame shadow-md bg-slate-100">
                   <img
-                    src="/pm_modi.jpg"
+                    src="./pm_modi.jpg"
                     alt="Shri Narendra Modi, Hon'ble Prime Minister of India"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
                 <img
-                  src="/indian_flag.jpg"
+                  src="./indian_flag.jpg"
                   alt="Tiranga"
                   className="w-8 h-5 rounded-xs object-cover absolute -bottom-2 -right-2 shadow-sm border border-white"
                 />
@@ -663,7 +663,7 @@ export const LandingPage: React.FC = () => {
         <div className="relative rounded-3xl overflow-hidden border border-slate-200 shadow-md">
           <div className="h-48 sm:h-60 w-full relative">
             <img
-              src="/indian_flag.jpg"
+              src="./indian_flag.jpg"
               alt="Indian National Flag Tiranga over India Gate"
               className="w-full h-full object-cover object-center"
             />

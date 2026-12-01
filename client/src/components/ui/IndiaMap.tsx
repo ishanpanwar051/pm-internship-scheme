@@ -14,7 +14,7 @@ interface IndiaMapProps {
   showCityPins?: boolean;
 }
 
-const INDIA_TOPO = '/india.json';
+const INDIA_TOPO = './india.json';
 
 const MAJOR_CITIES = [
   { name: 'Delhi', coordinates: [77.209, 28.6139], count: '24,000+' },

@@ -76,7 +76,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleMobileMenu }) => {
           {/* Left: Official Ministry Attribution with Real Flag Image */}
           <div className="flex items-center space-x-2 text-[11px] sm:text-xs font-medium text-slate-700">
             <img
-              src="/indian_flag.jpg"
+              src="./indian_flag.jpg"
               alt="National Flag of India"
               className="w-4 h-3 rounded-xs object-cover border border-slate-300 shadow-2xs shrink-0"
             />

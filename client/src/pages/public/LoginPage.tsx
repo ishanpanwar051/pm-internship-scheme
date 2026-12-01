@@ -552,7 +552,7 @@ export const LoginPage: React.FC = () => {
                   <div className="flex items-center space-x-3">
                     <div className="w-14 h-14 rounded-xl overflow-hidden border-2 border-amber-400/60 flex-shrink-0">
                       <img
-                        src="/pm_modi.jpg"
+                        src="./pm_modi.jpg"
                         alt="Hon'ble Prime Minister"
                         className="w-full h-full object-cover object-top"
                       />
