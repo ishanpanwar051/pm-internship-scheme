@@ -43,14 +43,18 @@ app.use(
   })
 );
 
+const PORT = process.env.PORT || 5000;
+
 const allowedOrigins = [
   process.env.CLIENT_URL || 'http://localhost:3000',
   process.env.VITE_CLIENT_URL,
   'https://ishanpanwar051.github.io',
   'http://localhost:3000',
   'http://localhost:5173',
+  `http://localhost:${PORT}`,
   'http://127.0.0.1:3000',
   'http://127.0.0.1:5173',
+  `http://127.0.0.1:${PORT}`,
 ].filter(Boolean);
 
 app.use(
@@ -61,6 +65,7 @@ app.use(
         allowedOrigins.includes(origin) ||
         origin.endsWith('.trycloudflare.com') ||
         origin.endsWith('.github.io') ||
+        origin.endsWith('.vercel.app') ||
         allowedOrigins.some((o) => origin.startsWith(o))
       ) {
         return callback(null, true);
@@ -190,7 +195,6 @@ app.use((err, req, res, next) => {
   });
 });
 
-const PORT = process.env.PORT || 5000;
 const server = app.listen(PORT, () => {
   console.log(`[Server] PM Internship Portal API Server running on port ${PORT}`);
   console.log(`[Server] Environment: ${process.env.NODE_ENV || 'development'}`);
